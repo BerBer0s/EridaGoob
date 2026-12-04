@@ -11,8 +11,9 @@
   icon: "JobIconLavaShaftMiner" # Wizden's icon is already called shaft miner for whatever reason.
   startingGear: ShaftMinerGear
   guides:
-  - Salvage # TODO lavaland guide
+  - Salvage
   - Cargo
+  - SS14 # Erida: include general articles linked by the Lavaland guide.
   goobcoins: 20
   supervisors: job-supervisors-qm
   access:

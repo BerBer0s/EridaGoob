@@ -1,0 +1,164 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: EridaLavaland
+  name: guide-entry-erida-lavaland
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Lavaland.xml
+  children:
+  - EridaLavalandFirstTrip
+  - EridaLavalandHazards
+  - EridaLavalandExplorerSuit
+  - EridaLavalandWeapons
+  - EridaLavalandFauna
+  - EridaLavalandResources
+  - EridaLavalandEquipment
+  - EridaLavalandRuins
+  - EridaLavalandMegafauna
+
+- type: guideEntry
+  id: EridaLavalandFirstTrip
+  name: guide-entry-erida-lavaland-first-trip
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/FirstTrip.xml
+  priority: 10
+
+- type: guideEntry
+  id: EridaLavalandHazards
+  name: guide-entry-erida-lavaland-hazards
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Hazards.xml
+  priority: 20
+
+- type: guideEntry
+  id: EridaLavalandExplorerSuit
+  name: guide-entry-erida-lavaland-explorer-suit
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/ExplorerSuit.xml
+  priority: 30
+
+- type: guideEntry
+  id: EridaLavalandWeapons
+  name: guide-entry-erida-lavaland-weapons
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Weapons.xml
+  priority: 40
+  children:
+  - EridaLavalandKineticWeapons
+  - EridaLavalandCrushers
+  - EridaLavalandUpgrades
+  - EridaLavalandSecondaryWeapons
+
+- type: guideEntry
+  id: EridaLavalandKineticWeapons
+  name: guide-entry-erida-lavaland-kinetic-weapons
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/KineticWeapons.xml
+  priority: 10
+
+- type: guideEntry
+  id: EridaLavalandCrushers
+  name: guide-entry-erida-lavaland-crushers
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Crushers.xml
+  priority: 20
+
+- type: guideEntry
+  id: EridaLavalandUpgrades
+  name: guide-entry-erida-lavaland-upgrades
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Upgrades.xml
+  priority: 30
+
+- type: guideEntry
+  id: EridaLavalandSecondaryWeapons
+  name: guide-entry-erida-lavaland-secondary-weapons
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/SecondaryWeapons.xml
+  priority: 40
+
+- type: guideEntry
+  id: EridaLavalandFauna
+  name: guide-entry-erida-lavaland-fauna
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Fauna.xml
+  priority: 50
+  children:
+  - EridaLavalandGoliaths
+  - EridaLavalandWatchers
+  - EridaLavalandLegion
+  - EridaLavalandXenFauna
+
+- type: guideEntry
+  id: EridaLavalandGoliaths
+  name: guide-entry-erida-lavaland-goliaths
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Goliaths.xml
+  priority: 10
+
+- type: guideEntry
+  id: EridaLavalandWatchers
+  name: guide-entry-erida-lavaland-watchers
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Watchers.xml
+  priority: 20
+
+- type: guideEntry
+  id: EridaLavalandLegion
+  name: guide-entry-erida-lavaland-legion
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Legion.xml
+  priority: 30
+
+- type: guideEntry
+  id: EridaLavalandXenFauna
+  name: guide-entry-erida-lavaland-xen-fauna
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/XenFauna.xml
+  priority: 40
+
+- type: guideEntry
+  id: EridaLavalandResources
+  name: guide-entry-erida-lavaland-resources
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Resources.xml
+  priority: 60
+  children:
+  - EridaLavalandMining
+  - EridaLavalandTrophies
+  - EridaLavalandXenSalvage
+
+- type: guideEntry
+  id: EridaLavalandMining
+  name: guide-entry-erida-lavaland-mining
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Mining.xml
+  priority: 10
+
+- type: guideEntry
+  id: EridaLavalandTrophies
+  name: guide-entry-erida-lavaland-trophies
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Trophies.xml
+  priority: 20
+
+- type: guideEntry
+  id: EridaLavalandXenSalvage
+  name: guide-entry-erida-lavaland-xen-salvage
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/XenSalvage.xml
+  priority: 30
+
+- type: guideEntry
+  id: EridaLavalandEquipment
+  name: guide-entry-erida-lavaland-equipment
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Equipment.xml
+  priority: 70
+  children:
+  - EridaLavalandConsumables
+
+- type: guideEntry
+  id: EridaLavalandConsumables
+  name: guide-entry-erida-lavaland-consumables
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Consumables.xml
+
+- type: guideEntry
+  id: EridaLavalandRuins
+  name: guide-entry-erida-lavaland-ruins
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Ruins.xml
+  priority: 80
+
+- type: guideEntry
+  id: EridaLavalandMegafauna
+  name: guide-entry-erida-lavaland-megafauna
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Megafauna.xml
+  priority: 90
+  children:
+  - EridaLavalandHierophant
+
+- type: guideEntry
+  id: EridaLavalandHierophant
+  name: guide-entry-erida-lavaland-hierophant
+  text: /ServerInfo/_Erida/Guidebook/Lavaland/Hierophant.xml

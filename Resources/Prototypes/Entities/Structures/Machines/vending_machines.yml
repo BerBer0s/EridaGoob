@@ -1748,6 +1748,7 @@
   - type: GuideHelp
     guides:
     - Salvage
+    - SS14 # Erida: include general articles linked by the Lavaland guide.
 
 - type: entity
   parent: VendingMachine
