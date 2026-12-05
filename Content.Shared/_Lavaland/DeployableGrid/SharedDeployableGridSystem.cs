@@ -11,7 +11,7 @@ public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly DeployableGridClearanceSystem _clearance = default!; // Erida edit
+    [Dependency] protected readonly DeployableGridClearanceSystem Clearance = default!; // Erida edit
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 

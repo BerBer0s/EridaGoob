@@ -13,7 +13,7 @@ namespace Content.Shared._Erida.DeployableGrid;
 /// </summary>
 public sealed class DeployableGridClearanceSystem : EntitySystem
 {
-    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
 
     /// <summary>
     /// Area the grid will occupy when deployed from the given world position.
@@ -22,14 +22,6 @@ public sealed class DeployableGridClearanceSystem : EntitySystem
     {
         var origin = (worldPos + comp.Offset).Rounded();
         return new Box2(origin, origin + comp.BoxSize);
-    }
-
-    /// <summary>
-    /// Whether the area has anchored entities that cannot be cleared.
-    /// </summary>
-    public bool IsBlocked(Entity<MapGridComponent> planet, Box2 box)
-    {
-        return GetBlocker(planet, box) != null;
     }
 
     /// <summary>
@@ -47,16 +39,31 @@ public sealed class DeployableGridClearanceSystem : EntitySystem
     }
 
     /// <summary>
-    /// Deletes all clearable decor in the area.
+    /// Captures clearable decor before grid placement changes the spatial lookup.
     /// </summary>
-    public void ClearDecor(EntityUid planet, Box2 box)
+    public HashSet<EntityUid> GetClearableDecor(EntityUid planet, Box2 box)
     {
+        var decor = new HashSet<EntityUid>();
         if (!TryComp<MapGridComponent>(planet, out var grid))
-            return;
+            return decor;
 
         foreach (var uid in _map.GetAnchoredEntities(planet, grid, box))
         {
             if (HasComp<DeployableGridClearableComponent>(uid))
+                decor.Add(uid);
+        }
+
+        return decor;
+    }
+
+    /// <summary>
+    /// Removes previously captured decor after successful placement.
+    /// </summary>
+    public void ClearDecor(IReadOnlyCollection<EntityUid> decor)
+    {
+        foreach (var uid in decor)
+        {
+            if (!TerminatingOrDeleted(uid))
                 QueueDel(uid);
         }
     }

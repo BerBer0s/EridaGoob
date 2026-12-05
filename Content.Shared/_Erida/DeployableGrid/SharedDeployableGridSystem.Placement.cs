@@ -2,7 +2,6 @@
 
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Collision.Shapes;
 
@@ -46,7 +45,7 @@ public abstract partial class SharedDeployableGridSystem
             return false;
         }
 
-        if (_clearance.GetBlocker((xform.GridUid.Value, grid), bounds) is { } obstacle)
+        if (Clearance.GetBlocker((xform.GridUid.Value, grid), bounds) is { } obstacle)
         {
             ShowDeploymentFailure(Loc.GetString("erida-shelter-capsule-fail-blocked",
                 ("blocker", Identity.Entity(obstacle, EntityManager))), obstacle, user, predicted);
@@ -56,15 +55,9 @@ public abstract partial class SharedDeployableGridSystem
         return true;
     }
 
-    protected MapCoordinates GetDeploymentCoordinates(Entity<DeployableGridComponent> ent, TransformComponent xform)
-    {
-        var coords = _transform.GetMapCoordinates(ent, xform);
-        return new MapCoordinates((coords.Position + ent.Comp.Offset).Rounded(), coords.MapId);
-    }
-
     protected Box2 GetDeploymentBounds(Entity<DeployableGridComponent> ent, TransformComponent xform)
     {
-        return _clearance.GetDeployBox(ent.Comp, _transform.GetMapCoordinates(ent, xform).Position);
+        return Clearance.GetDeployBox(ent.Comp, _transform.GetMapCoordinates(ent, xform).Position);
     }
 
     protected void ShowDeploymentFailure(string message, EntityUid target, EntityUid? user, bool predicted = false)

@@ -18,11 +18,10 @@ public sealed partial class DeployableGridSystem
         if (!CheckCanDeploy(capsule, user) || xform.MapUid is not { } mapUid)
             return false;
 
-        var position = GetDeploymentCoordinates(capsule, xform);
-        var coords = new EntityCoordinates(mapUid, position.Position);
+        var bounds = GetDeploymentBounds(capsule, xform);
+        var coords = new EntityCoordinates(mapUid, bounds.BottomLeft);
         var worldPos = _transform.GetMapCoordinates(capsule, xform);
-        // Capture decor before grid placement changes the spatial lookup.
-        var clearables = GetShelterClearables(capsule);
+        var clearables = Clearance.GetClearableDecor(mapUid, bounds);
 
         var deployed = _preloader.TryGetPreloadedGrid(capsule.Comp.PreloadedGrid, out var preloaded) &&
             TryPositionShelter(preloaded.Value, coords);
@@ -35,7 +34,7 @@ public sealed partial class DeployableGridSystem
             return false;
         }
 
-        ClearShelterDecor(clearables);
+        Clearance.ClearDecor(clearables);
 
         var smoke = Spawn("Smoke", worldPos);
         var spreadAmount = (int) Math.Round(capsule.Comp.BoxSize.Length() * 2);
