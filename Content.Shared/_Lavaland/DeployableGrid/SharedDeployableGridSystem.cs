@@ -7,7 +7,7 @@ using Content.Shared.Popups;
 
 namespace Content.Shared._Lavaland.DeployableGrid;
 
-public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida: placement validation partial.
+public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida edit
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
@@ -26,13 +26,12 @@ public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida
         if (args.Handled)
             return;
 
-        if (!CheckCanDeploy((uid, component), args.User, predicted: true)) // Erida: report the obstruction to the user.
+        if (!CheckCanDeploy((uid, component), args.User, predicted: true)) // Erida edit
         {
             args.Handled = true;
             return;
         }
 
-        // Erida: allocate the do-after only after placement validation succeeds.
         var doAfterEventArgs = new DoAfterArgs(EntityManager, args.User, component.DeployTime, new DeployableGridDoAfterEvent(), uid, used: uid)
         {
             BreakOnMove = true,
@@ -42,6 +41,4 @@ public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida
         _doAfterSystem.TryStartDoAfter(doAfterEventArgs);
         args.Handled = true;
     }
-
-    // Erida: placement validation is implemented in _Erida/DeployableGrid.
 }

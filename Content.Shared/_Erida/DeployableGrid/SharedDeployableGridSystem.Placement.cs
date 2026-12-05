@@ -14,7 +14,7 @@ public abstract partial class SharedDeployableGridSystem
     {
         var xform = Transform(ent);
 
-        // Works only on planets!
+        // Shelters require the planet's map grid.
         if (xform.GridUid == null || xform.MapUid == null || xform.GridUid != xform.MapUid ||
             !TryComp<MapGridComponent>(xform.GridUid.Value, out var grid))
         {
@@ -22,7 +22,7 @@ public abstract partial class SharedDeployableGridSystem
             return false;
         }
 
-        // Use the rounded origin used by the server, rather than rounding the capsule's centre separately.
+        // Measure clearance from the snapped footprint, not the capsule's position.
         var bounds = GetDeploymentBounds(ent, xform);
         var center = bounds.Center;
         var radius = ent.Comp.GridClearance ?? ent.Comp.BoxSize.Length();

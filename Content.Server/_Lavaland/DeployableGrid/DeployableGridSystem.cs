@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Lavaland.DeployableGrid;
 
-public sealed partial class DeployableGridSystem : SharedDeployableGridSystem // Erida: vegetation clearance partial.
+public sealed partial class DeployableGridSystem : SharedDeployableGridSystem // Erida edit
 {
     [Dependency] private readonly GridPreloaderSystem _preloader = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
@@ -30,14 +30,17 @@ public sealed partial class DeployableGridSystem : SharedDeployableGridSystem //
         if (args.Handled || args.Cancelled)
             return;
 
-        args.Handled = TryDeployShelterCapsule(ent, args.User); // Erida: report failures after the do-after as well.
+        args.Handled = TryDeployShelterCapsule(ent, args.User); // Erida edit
 
         if (args.Handled)
             QueueDel(ent);
     }
 
+    /// <summary>
+    /// Deploys the shelter without consuming the capsule; the caller consumes it on success.
+    /// </summary>
     public bool TryDeployShelterCapsule(Entity<DeployableGridComponent> ent, EntityUid? user = null) // Erida edit
     {
-        return TryDeployShelter(ent, user); // Erida: keep deployment and cleanup in _Erida.
+        return TryDeployShelter(ent, user);
     }
 }

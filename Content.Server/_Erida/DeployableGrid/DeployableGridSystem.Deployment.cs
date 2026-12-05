@@ -21,7 +21,7 @@ public sealed partial class DeployableGridSystem
         var position = GetDeploymentCoordinates(capsule, xform);
         var coords = new EntityCoordinates(mapUid, position.Position);
         var worldPos = _transform.GetMapCoordinates(capsule, xform);
-        // Loading or moving a grid can change the spatial lookup. Collect first, delete only after success.
+        // Capture decor before grid placement changes the spatial lookup.
         var clearables = GetShelterClearables(capsule);
 
         var deployed = _preloader.TryGetPreloadedGrid(capsule.Comp.PreloadedGrid, out var preloaded) &&
@@ -59,7 +59,7 @@ public sealed partial class DeployableGridSystem
         }
         finally
         {
-            // A successfully placed grid has already left this map. Failed or partial loads are cleaned up here.
+            // The deployed grid has left this map; failed loads are cleaned up with it.
             _mapSystem.DeleteMap(temporaryMapId);
         }
     }

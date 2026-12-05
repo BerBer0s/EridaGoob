@@ -5,7 +5,8 @@ namespace Content.Shared._Lavaland.DeployableGrid;
 public sealed partial class DeployableGridComponent
 {
     /// <summary>
-    /// Distance from other grids required to deploy. Defaults to the original size-based clearance.
+    /// Minimum distance in metres from the deployed footprint's centre to other grids.
+    /// Uses the footprint diagonal when unset.
     /// </summary>
     [DataField]
     public float? GridClearance;

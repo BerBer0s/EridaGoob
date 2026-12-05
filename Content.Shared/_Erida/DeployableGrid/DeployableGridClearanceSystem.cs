@@ -33,7 +33,7 @@ public sealed class DeployableGridClearanceSystem : EntitySystem
     }
 
     /// <summary>
-    /// First anchored entity that blocks placement, for the deployment failure popup.
+    /// First anchored entity that blocks placement, or null if the area is clear.
     /// </summary>
     public EntityUid? GetBlocker(Entity<MapGridComponent> planet, Box2 box)
     {

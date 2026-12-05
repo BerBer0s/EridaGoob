@@ -38,7 +38,7 @@ public sealed partial class BloodstreamRegenerationSystem : EntitySystem
                 continue;
 
             regen.NextRegenTime += regen.Duration;
-            DirtyField(uid, regen, nameof(BloodstreamRegenerationComponent.NextRegenTime)); // Erida: keep configuration out of timer deltas.
+            DirtyField(uid, regen, nameof(BloodstreamRegenerationComponent.NextRegenTime)); // Erida edit
 
             if (!_solutionContainer.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution))
                 continue;

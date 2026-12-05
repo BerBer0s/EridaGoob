@@ -2466,7 +2466,7 @@
   - type: VendingMachine
     pack: TankDispenserEVAInventory
   - type: Sprite
-    sprite: _Erida/Structures/Machines/VendingMachines/tankdispenser.rsi #TODO add visualiser for remaining tanks as layers
+    sprite: _Erida/Structures/Machines/VendingMachines/tankdispenser.rsi
     state: dispenser
 
 - type: entity
@@ -2479,7 +2479,7 @@
   - type: VendingMachine
     pack: TankDispenserEngineeringInventory
   - type: Sprite
-    sprite: _Erida/Structures/Machines/VendingMachines/tankdispenser.rsi #TODO add visualiser for remaining tanks as layers
+    sprite: _Erida/Structures/Machines/VendingMachines/tankdispenser.rsi
     layers:
     - state: dispenser
     - state: dispensereng
