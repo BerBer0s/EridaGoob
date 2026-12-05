@@ -5,7 +5,8 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Lavaland.Chemistry.Components;
 
-[RegisterComponent, AutoGenerateComponentPause, AutoGenerateComponentState, NetworkedComponent]
+[RegisterComponent, AutoGenerateComponentPause, NetworkedComponent]
+[AutoGenerateComponentState(fieldDeltas: true)] // Erida: regeneration normally changes only the deadline.
 [Access(typeof(BloodstreamRegenerationSystem))]
 public sealed partial class BloodstreamRegenerationComponent : Component
 {

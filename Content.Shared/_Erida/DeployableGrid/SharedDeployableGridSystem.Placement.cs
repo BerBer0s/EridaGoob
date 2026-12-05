@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
@@ -52,14 +51,18 @@ public abstract partial class SharedDeployableGridSystem
         foreach (var obstacle in _mapSystem.GetAnchoredEntities(xform.GridUid.Value, grid, bounds))
         {
             // Plants, cables and non-blocking decoration must not reserve the entire tile.
-            if (!TryComp<FixturesComponent>(obstacle, out var fixtures) ||
-                !fixtures.Fixtures.Values.Any(fixture => fixture.Hard &&
-                    (fixture.CollisionLayer & (int) CollisionGroup.MobMask) != 0))
+            if (!TryComp<FixturesComponent>(obstacle, out var fixtures))
                 continue;
 
-            ShowDeploymentFailure(Loc.GetString("erida-shelter-capsule-fail-blocked",
-                ("blocker", Identity.Entity(obstacle, EntityManager))), obstacle, user, predicted);
-            return false;
+            foreach (var fixture in fixtures.Fixtures.Values)
+            {
+                if (!fixture.Hard || (fixture.CollisionLayer & (int) CollisionGroup.MobMask) == 0)
+                    continue;
+
+                ShowDeploymentFailure(Loc.GetString("erida-shelter-capsule-fail-blocked",
+                    ("blocker", Identity.Entity(obstacle, EntityManager))), obstacle, user, predicted);
+                return false;
+            }
         }
 
         return true;
@@ -77,7 +80,7 @@ public abstract partial class SharedDeployableGridSystem
         return Box2.CenteredAround(origin.Position + ent.Comp.BoxSize / 2f, ent.Comp.BoxSize);
     }
 
-    private void ShowDeploymentFailure(string message, EntityUid target, EntityUid? user, bool predicted)
+    protected void ShowDeploymentFailure(string message, EntityUid target, EntityUid? user, bool predicted = false)
     {
         if (predicted)
             _popup.PopupPredicted(message, null, target, user, PopupType.SmallCaution);

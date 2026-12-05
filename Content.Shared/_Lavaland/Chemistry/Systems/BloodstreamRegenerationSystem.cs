@@ -9,9 +9,9 @@ namespace Content.Shared._Lavaland.Chemistry.Systems;
 
 public sealed partial class BloodstreamRegenerationSystem : EntitySystem
 {
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
-    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -30,14 +30,15 @@ public sealed partial class BloodstreamRegenerationSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        var now = _timing.CurTime;
         var query = EntityQueryEnumerator<BloodstreamRegenerationComponent, BloodstreamComponent>();
         while (query.MoveNext(out var uid, out var regen, out var bloodstream))
         {
-            if (_timing.CurTime < regen.NextRegenTime)
+            if (now < regen.NextRegenTime)
                 continue;
 
             regen.NextRegenTime += regen.Duration;
-            Dirty(uid, regen);
+            DirtyField(uid, regen, nameof(BloodstreamRegenerationComponent.NextRegenTime)); // Erida: keep configuration out of timer deltas.
 
             if (!_solutionContainer.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution))
                 continue;

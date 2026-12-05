@@ -24,17 +24,18 @@ public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida
         if (args.Handled)
             return;
 
-        var doAfterEventArgs = new DoAfterArgs(EntityManager, args.User, component.DeployTime, new DeployableGridDoAfterEvent(), uid, used: uid)
-        {
-            BreakOnMove = true,
-            NeedHand = true,
-        };
-
         if (!CheckCanDeploy((uid, component), args.User, predicted: true)) // Erida: report the obstruction to the user.
         {
             args.Handled = true;
             return;
         }
+
+        // Erida: allocate the do-after only after placement validation succeeds.
+        var doAfterEventArgs = new DoAfterArgs(EntityManager, args.User, component.DeployTime, new DeployableGridDoAfterEvent(), uid, used: uid)
+        {
+            BreakOnMove = true,
+            NeedHand = true,
+        };
 
         _doAfterSystem.TryStartDoAfter(doAfterEventArgs);
         args.Handled = true;
