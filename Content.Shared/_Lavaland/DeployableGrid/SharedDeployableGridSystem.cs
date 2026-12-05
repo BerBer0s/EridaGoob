@@ -1,18 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
-using Robust.Shared.Map.Components;
 
 namespace Content.Shared._Lavaland.DeployableGrid;
 
-public abstract class SharedDeployableGridSystem : EntitySystem
+public abstract partial class SharedDeployableGridSystem : EntitySystem // Erida: placement validation partial.
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
@@ -33,7 +30,7 @@ public abstract class SharedDeployableGridSystem : EntitySystem
             NeedHand = true,
         };
 
-        if (!CheckCanDeploy((uid, component)))
+        if (!CheckCanDeploy((uid, component), args.User, predicted: true)) // Erida: report the obstruction to the user.
         {
             args.Handled = true;
             return;
@@ -43,36 +40,5 @@ public abstract class SharedDeployableGridSystem : EntitySystem
         args.Handled = true;
     }
 
-    protected bool CheckCanDeploy(Entity<DeployableGridComponent> ent)
-    {
-        var xform = Transform(ent);
-        var comp = ent.Comp;
-
-        // Works only on planets!
-        if (xform.GridUid == null || xform.MapUid == null || xform.GridUid != xform.MapUid || !TryComp<MapGridComponent>(xform.GridUid.Value, out var gridComp))
-        {
-            _popup.PopupCoordinates(Loc.GetString("shelter-capsule-fail-no-planet"), xform.Coordinates);
-            return false;
-        }
-
-        var worldPos = _transform.GetMapCoordinates(ent, xform);
-
-        // Make sure that surrounding area does not have any entities with physics
-        var box = Box2.CenteredAround(worldPos.Position.Rounded(), comp.BoxSize);
-
-        // Doesn't work near other grids
-        if (_lookup.GetEntitiesInRange<MapGridComponent>(xform.Coordinates, comp.BoxSize.Length()).Any())
-        {
-            _popup.PopupCoordinates(Loc.GetString("shelter-capsule-fail-near-grid"), xform.Coordinates);
-            return false;
-        }
-
-        if (_mapSystem.GetAnchoredEntities(xform.GridUid.Value, gridComp, box).Any())
-        {
-            _popup.PopupCoordinates(Loc.GetString("shelter-capsule-fail-no-space"), xform.Coordinates);
-            return false;
-        }
-
-        return true;
-    }
+    // Erida: placement validation is implemented in _Erida/DeployableGrid.
 }

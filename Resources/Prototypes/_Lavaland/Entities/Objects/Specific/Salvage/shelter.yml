@@ -24,6 +24,7 @@
     deployTime: 5.0
     preloadedGrid: ShelterCapsule5x5
     boxSize: 5,5
+    gridClearance: 4 # Erida: clearance is independent of the shelter's dimensions.
     offset: -2.5,-2.5
 
 - type: entity
@@ -36,6 +37,7 @@
     deployTime: 8.0
     preloadedGrid: ShelterCapsule7x7
     boxSize: 7,7
+    gridClearance: 6 # Erida edit
     offset: -3.5,-3.5
 
 # Grids

@@ -11,7 +11,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Lavaland.DeployableGrid;
 
-public sealed class DeployableGridSystem : SharedDeployableGridSystem
+public sealed partial class DeployableGridSystem : SharedDeployableGridSystem // Erida: vegetation clearance partial.
 {
     [Dependency] private readonly GridPreloaderSystem _preloader = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
@@ -32,13 +32,13 @@ public sealed class DeployableGridSystem : SharedDeployableGridSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        args.Handled = TryDeployShelterCapsule(ent);
+        args.Handled = TryDeployShelterCapsule(ent, args.User); // Erida: report failures after the do-after as well.
 
         if (args.Handled)
             QueueDel(ent);
     }
 
-    public bool TryDeployShelterCapsule(Entity<DeployableGridComponent> ent)
+    public bool TryDeployShelterCapsule(Entity<DeployableGridComponent> ent, EntityUid? user = null) // Erida edit
     {
         if (TerminatingOrDeleted(ent))
             return false;
@@ -48,13 +48,14 @@ public sealed class DeployableGridSystem : SharedDeployableGridSystem
         var proto = _protoMan.Index(comp.PreloadedGrid);
         var worldPos = _transform.GetMapCoordinates(ent, xform);
 
-        if (!CheckCanDeploy(ent) || xform.MapUid == null)
+        if (!CheckCanDeploy(ent, user) || xform.MapUid == null) // Erida edit
             return false;
 
         // Load and place shelter
         var path = proto.Path;
         var mapEnt = xform.MapUid.Value;
-        var posFixed = new MapCoordinates((worldPos.Position + comp.Offset).Rounded(), worldPos.MapId);
+        var posFixed = GetDeploymentCoordinates(ent, xform); // Erida: validation and spawning share the same origin.
+        var plantsToClear = GetShelterPlants(ent); // Erida: collect before loading or moving any grids.
 
         // Smoke
         var foamEnt = Spawn("Smoke", worldPos);
@@ -70,25 +71,27 @@ public sealed class DeployableGridSystem : SharedDeployableGridSystem
                 return false;
             }
 
-            SetupShelter(shelterEnt.Value.Owner, new EntityCoordinates(mapEnt, posFixed.Position));
+            var deployed = SetupShelter(shelterEnt.Value.Owner, new EntityCoordinates(mapEnt, posFixed.Position), plantsToClear); // Erida edit
             _mapSystem.DeleteMap(dummyMap);
-            return true;
+            return deployed; // Erida edit
         }
 
-        SetupShelter(shelter.Value, new EntityCoordinates(mapEnt, posFixed.Position));
-        return true;
+        return SetupShelter(shelter.Value, new EntityCoordinates(mapEnt, posFixed.Position), plantsToClear); // Erida edit
     }
 
-    private void SetupShelter(Entity<TransformComponent?> shelter, EntityCoordinates coords)
+    private bool SetupShelter(Entity<TransformComponent?> shelter, EntityCoordinates coords, IReadOnlyCollection<EntityUid> plantsToClear) // Erida edit
     {
         if (!Resolve(shelter, ref shelter.Comp))
-            return;
+            return false; // Erida edit
 
         _transform.SetCoordinates(shelter,
             shelter.Comp,
             coords,
             Angle.Zero);
 
-        // TODO flattening of the area
+        // Erida start
+        ClearShelterPlants(plantsToClear);
+        return true;
+        // Erida end
     }
 }
