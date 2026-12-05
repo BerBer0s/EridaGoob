@@ -7,7 +7,7 @@
     snap:
     - Wall
   components:
-  - type: ShelterClearable # Erida edit
+  - type: DeployableGridClearable # Erida edit
   - type: Appearance
   - type: Transform
     anchored: true

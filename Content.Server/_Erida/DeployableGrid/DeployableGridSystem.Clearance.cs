@@ -8,29 +8,29 @@ namespace Content.Server._Lavaland.DeployableGrid;
 
 public sealed partial class DeployableGridSystem
 {
-    private HashSet<EntityUid> GetShelterPlants(Entity<DeployableGridComponent> capsule)
+    private HashSet<EntityUid> GetShelterClearables(Entity<DeployableGridComponent> capsule)
     {
-        var plants = new HashSet<EntityUid>();
+        var clearables = new HashSet<EntityUid>();
         var xform = Transform(capsule);
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
-            return plants;
+            return clearables;
 
         var bounds = GetDeploymentBounds(capsule, xform);
-        foreach (var plant in _mapSystem.GetAnchoredEntities(gridUid, grid, bounds))
+        foreach (var entity in _mapSystem.GetAnchoredEntities(gridUid, grid, bounds))
         {
-            if (HasComp<ShelterClearableComponent>(plant))
-                plants.Add(plant);
+            if (HasComp<DeployableGridClearableComponent>(entity))
+                clearables.Add(entity);
         }
 
-        return plants;
+        return clearables;
     }
 
-    private void ClearShelterPlants(IReadOnlyCollection<EntityUid> plants)
+    private void ClearShelterDecor(IReadOnlyCollection<EntityUid> clearables)
     {
-        foreach (var plant in plants)
+        foreach (var entity in clearables)
         {
-            if (!TerminatingOrDeleted(plant))
-                QueueDel(plant);
+            if (!TerminatingOrDeleted(entity))
+                QueueDel(entity);
         }
     }
 }

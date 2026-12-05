@@ -2,7 +2,7 @@
   id: BaseLavalandFlora
   abstract: true
   components:
-  - type: ShelterClearable # Erida: remove small vegetation underneath deployed shelters.
+  - type: DeployableGridClearable # Erida edit
   - type: Transform
     anchored: true
   - type: Physics

@@ -22,7 +22,7 @@ public sealed partial class DeployableGridSystem
         var coords = new EntityCoordinates(mapUid, position.Position);
         var worldPos = _transform.GetMapCoordinates(capsule, xform);
         // Loading or moving a grid can change the spatial lookup. Collect first, delete only after success.
-        var plants = GetShelterPlants(capsule);
+        var clearables = GetShelterClearables(capsule);
 
         var deployed = _preloader.TryGetPreloadedGrid(capsule.Comp.PreloadedGrid, out var preloaded) &&
             TryPositionShelter(preloaded.Value, coords);
@@ -35,7 +35,7 @@ public sealed partial class DeployableGridSystem
             return false;
         }
 
-        ClearShelterPlants(plants);
+        ClearShelterDecor(clearables);
 
         var smoke = Spawn("Smoke", worldPos);
         var spreadAmount = (int) Math.Round(capsule.Comp.BoxSize.Length() * 2);

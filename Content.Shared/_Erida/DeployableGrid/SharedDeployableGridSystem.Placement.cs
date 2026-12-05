@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.IdentityManagement;
-using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 
 namespace Content.Shared._Lavaland.DeployableGrid;
@@ -48,21 +46,11 @@ public abstract partial class SharedDeployableGridSystem
             return false;
         }
 
-        foreach (var obstacle in _mapSystem.GetAnchoredEntities(xform.GridUid.Value, grid, bounds))
+        if (_clearance.GetBlocker((xform.GridUid.Value, grid), bounds) is { } obstacle)
         {
-            // Plants, cables and non-blocking decoration must not reserve the entire tile.
-            if (!TryComp<FixturesComponent>(obstacle, out var fixtures))
-                continue;
-
-            foreach (var fixture in fixtures.Fixtures.Values)
-            {
-                if (!fixture.Hard || (fixture.CollisionLayer & (int) CollisionGroup.MobMask) == 0)
-                    continue;
-
-                ShowDeploymentFailure(Loc.GetString("erida-shelter-capsule-fail-blocked",
-                    ("blocker", Identity.Entity(obstacle, EntityManager))), obstacle, user, predicted);
-                return false;
-            }
+            ShowDeploymentFailure(Loc.GetString("erida-shelter-capsule-fail-blocked",
+                ("blocker", Identity.Entity(obstacle, EntityManager))), obstacle, user, predicted);
+            return false;
         }
 
         return true;
@@ -76,8 +64,7 @@ public abstract partial class SharedDeployableGridSystem
 
     protected Box2 GetDeploymentBounds(Entity<DeployableGridComponent> ent, TransformComponent xform)
     {
-        var origin = GetDeploymentCoordinates(ent, xform);
-        return Box2.CenteredAround(origin.Position + ent.Comp.BoxSize / 2f, ent.Comp.BoxSize);
+        return _clearance.GetDeployBox(ent.Comp, _transform.GetMapCoordinates(ent, xform).Position);
     }
 
     protected void ShowDeploymentFailure(string message, EntityUid target, EntityUid? user, bool predicted = false)
