@@ -9,10 +9,11 @@ namespace Content.Shared._Lavaland.Chemistry.Components;
 [Access(typeof(BloodstreamRegenerationSystem))]
 public sealed partial class BloodstreamRegenerationComponent : Component
 {
-    [DataField(required: true)]
-    public Solution Generated = default!;
+    // Erida: equipment grants this component dynamically, so clients need its configuration in the state.
+    [DataField(required: true), AutoNetworkedField]
+    public Solution Generated = new();
 
-    [DataField]
+    [DataField, AutoNetworkedField] // Erida edit
     public TimeSpan Duration = TimeSpan.FromSeconds(1);
 
     [DataField("nextChargeTime", customTypeSerializer: typeof(TimeOffsetSerializer))]
